@@ -20,6 +20,7 @@ import com.itextpdf.text.pdf.draw.LineSeparator;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
@@ -39,6 +40,16 @@ public final class TableExporter {
         "Kabupaten Bogor, Jawa Barat"
     };
     public static final String PHONE = "Telp: 081292873797";
+
+    // ---- Tanda tangan di bawah tabel (statis, ubah sesuai kebutuhan) ----
+    /** Kota pada baris "Kota, tanggal" di atas tanda tangan. */
+    public static final String SIGN_PLACE = "Bogor";
+    /** Nama penanda tangan. GANTI sesuai nama penanggung jawab. */
+    public static final String SIGN_NAME = "Rahdiyani";
+    /** Jabatan penanda tangan. */
+    public static final String SIGN_TITLE = "Pemilik BOSS Laundry";
+    /** Letakkan berkas tanda tangan di: src/main/resources/image/ttd.png */
+    private static final String SIGN_IMAGE = "/image/ttd.png";
 
     private static final BaseColor PRIMARY = new BaseColor(0x25, 0x63, 0xEB);
     private static final BaseColor STRIPE = new BaseColor(0xF3, 0xF6, 0xFA);
@@ -84,6 +95,7 @@ public final class TableExporter {
             Font titleFont = new Font(Font.FontFamily.HELVETICA, 15,
                     Font.BOLD, TEXT);
             Paragraph t = new Paragraph(title, titleFont);
+            t.setAlignment(Element.ALIGN_CENTER);
             t.setSpacingBefore(8f);
             doc.add(t);
 
@@ -92,13 +104,16 @@ public final class TableExporter {
             if (subtitles != null) {
                 for (String s : subtitles) {
                     if (s != null && !s.isBlank()) {
-                        doc.add(new Paragraph(s, subFont));
+                        Paragraph sp = new Paragraph(s, subFont);
+                        sp.setAlignment(Element.ALIGN_CENTER);
+                        doc.add(sp);
                     }
                 }
             }
             doc.add(new Paragraph(" ", subFont));
 
             doc.add(buildTable(columns, data));
+            addSignature(doc);
         } finally {
             // Tutup dokumen selagi stream terbuka agar ter-flush dengan benar.
             if (doc.isOpen()) {
@@ -195,6 +210,72 @@ public final class TableExporter {
             }
         }
         return table;
+    }
+
+    /**
+     * Blok tanda tangan di bawah tabel (rata kanan): kota &amp; tanggal,
+     * "Hormat kami,", gambar tanda tangan (bila tersedia), nama, dan jabatan.
+     */
+    private static void addSignature(Document doc) throws Exception {
+        float contentWidth = doc.getPageSize().getWidth()
+                - doc.leftMargin() - doc.rightMargin();
+        float indent = Math.max(0f, contentWidth - 250f);
+
+        Font f = new Font(Font.FontFamily.HELVETICA, 10, Font.NORMAL, TEXT);
+        Font fName = new Font(Font.FontFamily.HELVETICA, 10, Font.BOLD, TEXT);
+
+        String tanggal = LocalDate.now().format(DateTimeFormatter.ofPattern(
+                "dd MMMM yyyy", new Locale("id", "ID")));
+
+        doc.add(signLine(SIGN_PLACE + ", " + tanggal, f, indent, 24f));
+        doc.add(signLine("Hormat kami,", f, indent, 2f));
+
+        // Gambar tanda tangan (bila ada) atau ruang untuk tanda tangan manual.
+        java.net.URL url = TableExporter.class.getResource(SIGN_IMAGE);
+        boolean imageAdded = false;
+        if (url != null) {
+            try {
+                Image sign = Image.getInstance(url);
+                sign.scaleToFit(130, 70);
+                Paragraph imgPar = new Paragraph();
+                imgPar.setIndentationLeft(indent);
+                imgPar.setAlignment(Element.ALIGN_CENTER);
+                imgPar.setSpacingBefore(4f);
+                imgPar.setSpacingAfter(4f);
+                imgPar.add(new Chunk(sign, 0, 0, true));
+                doc.add(imgPar);
+                imageAdded = true;
+            } catch (Exception ignore) {
+                // jatuh ke ruang kosong.
+            }
+        }
+        if (!imageAdded) {
+            Paragraph gap = new Paragraph("\n\n\n", f);
+            gap.setIndentationLeft(indent);
+            doc.add(gap);
+        }
+
+        Chunk nameChunk = new Chunk(SIGN_NAME, fName);
+        nameChunk.setUnderline(0.9f, -2f);
+        Paragraph namePar = new Paragraph(nameChunk);
+        namePar.setIndentationLeft(indent);
+        namePar.setAlignment(Element.ALIGN_CENTER);
+        namePar.setLeading(16f);
+        doc.add(namePar);
+
+        doc.add(signLine(SIGN_TITLE, f, indent, 2f));
+    }
+
+    private static Paragraph signLine(String text, Font font, float indent,
+            float spacingBefore) {
+        Paragraph p = new Paragraph(text, font);
+        p.setIndentationLeft(indent);
+        p.setAlignment(Element.ALIGN_CENTER);
+        p.setLeading(font.getSize() + 4f);
+        if (spacingBefore > 0) {
+            p.setSpacingBefore(spacingBefore);
+        }
+        return p;
     }
 
     /** Footer tiap halaman: tanggal/waktu cetak, pencetak, dan nomor halaman. */

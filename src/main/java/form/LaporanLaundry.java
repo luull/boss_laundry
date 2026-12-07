@@ -260,7 +260,7 @@ public class LaporanLaundry extends JPanel {
         statusLabel.setText("Memuat data...");
         // Owner/kasir dipaksa hanya melihat cabangnya sendiri.
         final Integer idCabang = Session.canAccessAllCabang()
-                ? selectedCabangId() : Session.idCabang;
+                ? selectedCabangId() : Integer.valueOf(Session.idCabang);
         final java.sql.Date dari = parseDate(txtDari.getText());
         final java.sql.Date sampai = parseDate(txtSampai.getText());
 
