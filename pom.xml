@@ -8,22 +8,39 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.mycompany</groupId>
-    <artifactId>BozzLaundry</artifactId>
+    <artifactId>BossLaundry</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.release>25</maven.compiler.release>
-        <exec.mainClass>com.mycompany.bozzlaundry.BozzLaundry</exec.mainClass>
+        <maven.compiler.release>17</maven.compiler.release>
+        <exec.mainClass>com.mycompany.bosslaundry.BossLaundry</exec.mainClass>
     </properties>
 
     <dependencies>
 
+        <!-- FlatLaf: Look and Feel modern lintas platform untuk Swing.
+             Pure-Java, ringan, HiDPI-aware, dan aman di-shade ke dalam uber JAR.
+             Menjadi fondasi design system profesional BOSS Laundry. -->
         <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-            <version>8.3.0</version>
+            <groupId>com.formdev</groupId>
+            <artifactId>flatlaf</artifactId>
+            <version>3.6.2</version>
+        </dependency>
+        <dependency>
+            <groupId>com.formdev</groupId>
+            <artifactId>flatlaf-extras</artifactId>
+            <version>3.6.2</version>
+        </dependency>
+
+        <!-- Driver JDBC PostgreSQL untuk koneksi ke Supabase.
+             Kompatibel dengan Java 8+ (termasuk target Java 17 proyek ini).
+             42.7.14 adalah rilis dengan perbaikan keamanan terbaru. -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.14</version>
         </dependency>
         <dependency>
             <groupId>com.itextpdf</groupId>
@@ -35,6 +52,11 @@
              <artifactId>jasperreports</artifactId>
              <version>7.0.6</version>
          </dependency>
+        <dependency>
+            <groupId>net.sf.jasperreports</groupId>
+            <artifactId>jasperreports-pdf</artifactId>
+            <version>7.0.6</version>
+        </dependency>
         <dependency>
             <groupId>com.lowagie</groupId>
             <artifactId>itext</artifactId>
@@ -60,9 +82,7 @@
 
             <configuration>
 
-                <source>17</source>
-
-                <target>17</target>
+                <release>17</release>
 
             </configuration>
 
@@ -99,7 +119,7 @@
                                 "org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
 
                                 <mainClass>
-                                    com.mycompany.bozzlaundry.BozzLaundry
+                                    com.mycompany.bosslaundry.BossLaundry
                                 </mainClass>
 
                             </transformer>
