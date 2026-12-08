@@ -1,7 +1,7 @@
 # Kredensial database lokal - JANGAN pernah di-commit
 .env
 db.properties
-.bozzlaundry/
+.bosslaundry/
 
 # Build output
 target/

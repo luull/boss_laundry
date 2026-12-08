@@ -8,21 +8,21 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.mycompany</groupId>
-    <artifactId>BozzLaundry</artifactId>
+    <artifactId>BossLaundry</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>17</maven.compiler.release>
-        <exec.mainClass>com.mycompany.bozzlaundry.BozzLaundry</exec.mainClass>
+        <exec.mainClass>com.mycompany.bosslaundry.BossLaundry</exec.mainClass>
     </properties>
 
     <dependencies>
 
         <!-- FlatLaf: Look and Feel modern lintas platform untuk Swing.
              Pure-Java, ringan, HiDPI-aware, dan aman di-shade ke dalam uber JAR.
-             Menjadi fondasi design system profesional BOZZ Laundry. -->
+             Menjadi fondasi design system profesional BOSS Laundry. -->
         <dependency>
             <groupId>com.formdev</groupId>
             <artifactId>flatlaf</artifactId>
@@ -119,7 +119,7 @@
                                 "org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
 
                                 <mainClass>
-                                    com.mycompany.bozzlaundry.BozzLaundry
+                                    com.mycompany.bosslaundry.BossLaundry
                                 </mainClass>
 
                             </transformer>

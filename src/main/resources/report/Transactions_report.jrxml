@@ -2,7 +2,7 @@
 <jasperReport name="Transactions_report" language="java" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="4eedbb89-b4f6-4469-9ab6-f642a1688cf7">
 	<property name="template.engine" value="tabular_template"/>
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Bozz Laundry"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Boss Laundry"/>
 	<style name="Title" forecolor="#FFFFFF" fontName="SansSerif" fontSize="50.0" bold="false" pdfFontName="Times-Bold"/>
 	<style name="SubTitle" forecolor="#CCCCCC" fontName="SansSerif" fontSize="18.0" bold="false" pdfFontName="Times-Roman"/>
 	<style name="Column header" forecolor="#666666" fontName="SansSerif" fontSize="14.0" bold="true" pdfFontName="Times-Roman"/>
@@ -52,7 +52,7 @@
 		</conditionalStyle>
 	</style>
 	<dataset name="tableDataset" uuid="b61c32d5-2e01-478f-bc14-d528c5a3e1d1">
-		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Bozz Laundry"/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Boss Laundry"/>
 		<parameter name="id_cabang" class="java.lang.Integer"/>
 		<parameter name="tgl_awal" class="java.sql.Date"/>
 		<parameter name="tgl_akhir" class="java.sql.Date"/>

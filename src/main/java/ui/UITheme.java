@@ -12,7 +12,7 @@ import javax.swing.UIManager;
 import javax.swing.plaf.FontUIResource;
 
 /**
- * Design system terpusat BOZZ Laundry.
+ * Design system terpusat BOSS Laundry.
  *
  * <p>Berisi seluruh token desain (warna, tipografi, radius, spacing) serta
  * inisialisasi Look &amp; Feel modern (FlatLaf). Dipakai ulang oleh seluruh

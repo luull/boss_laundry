@@ -16,7 +16,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * Pengelola koneksi database PostgreSQL (Supabase) untuk aplikasi BOZZ Laundry.
+ * Pengelola koneksi database PostgreSQL (Supabase) untuk aplikasi BOSS Laundry.
  *
  * <p>Perubahan utama dibanding versi MySQL lama:
  * <ul>
@@ -281,19 +281,19 @@ public final class Koneksi {
             serapClasspath(hasil, "/db.properties");
             serapClasspath(hasil, "/.env");
 
-            // 2) ~/.bozzlaundry/*
+            // 2) ~/.bosslaundry/*
             String home = System.getProperty("user.home");
             if (home != null) {
-                serapFile(hasil, Path.of(home, ".bozzlaundry", "db.properties"));
-                serapFile(hasil, Path.of(home, ".bozzlaundry", ".env"));
+                serapFile(hasil, Path.of(home, ".bosslaundry", "db.properties"));
+                serapFile(hasil, Path.of(home, ".bosslaundry", ".env"));
             }
 
             // 3) folder kerja aplikasi
             serapFile(hasil, Path.of("db.properties"));
             serapFile(hasil, Path.of(".env"));
 
-            // 4) path eksplisit dari -Dbozz.db.config=... (paling tinggi)
-            String sysPath = System.getProperty("bozz.db.config");
+            // 4) path eksplisit dari -Dboss.db.config=... (paling tinggi)
+            String sysPath = System.getProperty("boss.db.config");
             if (sysPath != null) {
                 serapFile(hasil, Path.of(sysPath));
             }

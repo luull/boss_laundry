@@ -19,13 +19,13 @@ form/MenuDashboard.class
 ui/SidebarButton$1.class
 form/KasirDashboard.class
 form/MasterLayanan.class
-com/mycompany/bozzlaundry/BozzLaundry.class
 form/MasterPelanggan$1.class
 koneksi/Koneksi.class
 form/DashboardPanel$Stats.class
 form/MenuDashboard$Avatar.class
 koneksi/KoneksiException.class
 ui/TableDownloader.class
+com/mycompany/bosslaundry/BossLaundry.class
 form/DashboardPanel.class
 form/MasterUser$1.class
 ui/DialogHelper.class

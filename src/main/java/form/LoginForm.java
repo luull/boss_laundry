@@ -37,7 +37,7 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
 /**
- * Halaman login BOZZ Laundry. Dirancang profesional, responsif, dan tidak
+ * Halaman login BOSS Laundry. Dirancang profesional, responsif, dan tidak
  * memblokir UI saat verifikasi kredensial (query dijalankan via SwingWorker).
  */
 public class LoginForm extends JFrame {

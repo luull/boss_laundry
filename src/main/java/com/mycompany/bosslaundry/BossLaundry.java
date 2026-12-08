@@ -1,8 +1,8 @@
-package com.mycompany.bozzlaundry;
+package com.mycompany.bosslaundry;
 
 import form.LoginForm;
 
-public class BozzLaundry {
+public class BossLaundry {
 
     public static void main(String[] args) {
 
